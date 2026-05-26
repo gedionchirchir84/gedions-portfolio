@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gedion Kiprop Chirchir — AI Data Specialist</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1B3A6B;
+    --navy-light: #2E5299;
+    --navy-pale: #EAF0FB;
+    --grey: #555555;
+    --grey-light: #888888;
+    --grey-pale: #F4F6FA;
+    --rule: #C5D0E4;
+    --white: #ffffff;
+    --green: #1D9E75;
+    --green-pale: #E1F5EE;
+    --accent: #378ADD;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 16px;
+    color: var(--grey);
+    background: var(--white);
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-name {
+    font-size: 15px; font-weight: 700; color: var(--navy); letter-spacing: 0.5px;
+  }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    text-decoration: none; color: var(--grey-light); font-size: 14px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--navy); }
+
+  /* ── HERO ── */
+  #hero {
+    padding: 120px 2rem 80px;
+    max-width: 860px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: center;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--navy-pale); color: var(--navy);
+    font-size: 12px; font-weight: 600; letter-spacing: 1px;
+    padding: 4px 12px; border-radius: 20px; margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+  .hero-name {
+    font-size: 42px; font-weight: 800; color: var(--navy);
+    line-height: 1.15; margin-bottom: 0.5rem;
+  }
+  .hero-title {
+    font-size: 18px; color: var(--grey-light); margin-bottom: 1.5rem;
+  }
+  .hero-summary {
+    font-size: 15px; color: var(--grey); line-height: 1.8; margin-bottom: 2rem;
+    max-width: 520px;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--navy); color: var(--white);
+    padding: 10px 24px; border-radius: 6px; text-decoration: none;
+    font-size: 14px; font-weight: 600; transition: background 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--navy-light); }
+  .btn-secondary {
+    background: transparent; color: var(--navy);
+    padding: 10px 24px; border-radius: 6px; text-decoration: none;
+    font-size: 14px; font-weight: 600; border: 1.5px solid var(--navy);
+    transition: background 0.2s; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-secondary:hover { background: var(--navy-pale); }
+
+  .hero-avatar {
+    width: 160px; height: 160px; border-radius: 50%;
+    background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 52px; font-weight: 800; color: var(--white);
+    letter-spacing: -2px; flex-shrink: 0;
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--navy);
+    padding: 2rem;
+  }
+  .stats-inner {
+    max-width: 860px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;
+    text-align: center;
+  }
+  .stat-num { font-size: 28px; font-weight: 800; color: var(--white); }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.65); margin-top: 4px; letter-spacing: 0.5px; }
+
+  /* ── SECTIONS ── */
+  section { padding: 72px 2rem; }
+  section:nth-child(even) { background: var(--grey-pale); }
+  .section-inner { max-width: 860px; margin: 0 auto; }
+  .section-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-size: 28px; font-weight: 800; color: var(--navy);
+    margin-bottom: 0.5rem;
+  }
+  .section-sub {
+    font-size: 15px; color: var(--grey-light); margin-bottom: 2.5rem;
+  }
+  hr.section-rule {
+    border: none; border-top: 2px solid var(--rule);
+    margin-bottom: 2.5rem;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem;
+  }
+  .skill-card {
+    background: var(--white); border-radius: 10px;
+    border: 1px solid var(--rule); padding: 1.25rem;
+  }
+  .skill-card-title {
+    font-size: 13px; font-weight: 700; color: var(--navy);
+    text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 1rem;
+    padding-bottom: 0.5rem; border-bottom: 2px solid var(--navy-pale);
+  }
+  .skill-pill {
+    display: inline-block;
+    background: var(--navy-pale); color: var(--navy);
+    font-size: 12px; padding: 4px 10px; border-radius: 20px; margin: 3px 2px;
+  }
+
+  /* ── LANGUAGE ── */
+  .lang-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+  .lang-card {
+    background: var(--white); border-radius: 10px;
+    border: 1px solid var(--rule); padding: 1.5rem; text-align: center;
+  }
+  .lang-flag { font-size: 36px; margin-bottom: 0.5rem; }
+  .lang-name { font-size: 18px; font-weight: 700; color: var(--navy); }
+  .lang-level {
+    display: inline-block; margin: 0.5rem 0;
+    background: var(--navy); color: var(--white);
+    font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .lang-level.native { background: var(--green); }
+  .lang-desc { font-size: 13px; color: var(--grey-light); margin-top: 0.25rem; }
+
+  /* ── EXPERIENCE ── */
+  .exp-timeline { position: relative; padding-left: 2rem; }
+  .exp-timeline::before {
+    content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px;
+    width: 2px; background: var(--rule);
+  }
+  .exp-entry { position: relative; margin-bottom: 2.5rem; }
+  .exp-dot {
+    position: absolute; left: -2rem; top: 6px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--navy); border: 3px solid var(--white);
+    box-shadow: 0 0 0 2px var(--navy);
+  }
+  .exp-dot.ai { background: var(--green); box-shadow: 0 0 0 2px var(--green); }
+  .exp-header { margin-bottom: 0.5rem; }
+  .exp-title { font-size: 17px; font-weight: 700; color: var(--navy); }
+  .exp-company { font-size: 14px; color: var(--grey-light); margin-top: 2px; }
+  .exp-date {
+    display: inline-block; font-size: 12px; color: var(--accent);
+    background: var(--navy-pale); padding: 2px 10px; border-radius: 20px;
+    margin-top: 6px; margin-bottom: 10px;
+  }
+  .exp-bullets { list-style: none; padding: 0; }
+  .exp-bullets li {
+    font-size: 14px; color: var(--grey); padding: 4px 0 4px 1.2rem;
+    position: relative; line-height: 1.6;
+  }
+  .exp-bullets li::before {
+    content: '→'; position: absolute; left: 0;
+    color: var(--navy); font-size: 12px; top: 5px;
+  }
+
+  /* ── CERTS ── */
+  .cert-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;
+  }
+  .cert-card {
+    background: var(--white); border-radius: 10px;
+    border: 1px solid var(--rule); padding: 1.25rem;
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .cert-icon {
+    width: 44px; height: 44px; border-radius: 8px;
+    background: var(--navy); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white); font-size: 18px; font-weight: 800;
+  }
+  .cert-name { font-size: 15px; font-weight: 700; color: var(--navy); }
+  .cert-body { font-size: 13px; color: var(--grey-light); margin-top: 3px; }
+
+  /* ── REMOTE READY ── */
+  .remote-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem;
+  }
+  .remote-item {
+    background: var(--white); border-radius: 10px;
+    border: 1px solid var(--rule); padding: 1.25rem;
+    display: flex; gap: 0.75rem; align-items: flex-start;
+  }
+  .remote-check {
+    width: 24px; height: 24px; border-radius: 50%;
+    background: var(--green-pale); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--green); font-size: 14px; font-weight: 800; margin-top: 2px;
+  }
+  .remote-text { font-size: 14px; color: var(--grey); line-height: 1.6; }
+
+  /* ── SWAHILI CALLOUT ── */
+  .swahili-callout {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+    border-radius: 12px; padding: 2rem 2.5rem;
+    color: var(--white); margin-bottom: 2.5rem;
+  }
+  .swahili-callout h3 { font-size: 20px; font-weight: 700; margin-bottom: 0.75rem; }
+  .swahili-callout p { font-size: 15px; opacity: 0.88; line-height: 1.7; }
+
+  /* ── CONTACT ── */
+  .contact-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem;
+  }
+  .contact-item {
+    background: var(--white); border-radius: 10px;
+    border: 1px solid var(--rule); padding: 1.25rem; text-align: center;
+    text-decoration: none;
+  }
+  .contact-icon { font-size: 24px; margin-bottom: 0.5rem; }
+  .contact-label { font-size: 11px; color: var(--grey-light); text-transform: uppercase; letter-spacing: 1px; }
+  .contact-value { font-size: 14px; color: var(--navy); font-weight: 600; margin-top: 4px; word-break: break-all; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy); color: rgba(255,255,255,0.5);
+    text-align: center; padding: 1.5rem; font-size: 13px;
+  }
+  footer span { color: rgba(255,255,255,0.85); font-weight: 600; }
+
+  @media (max-width: 640px) {
+    #hero { grid-template-columns: 1fr; text-align: center; }
+    .hero-avatar { margin: 0 auto; }
+    .hero-btns { justify-content: center; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .lang-grid { grid-template-columns: 1fr; }
+    nav { padding: 0 1rem; }
+    .nav-links { gap: 1rem; }
+    .hero-name { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-name">GEDION K. CHIRCHIR</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="about" style="padding-top: 0; padding-bottom: 0; background: var(--white);">
+  <div id="hero">
+    <div>
+      <div class="hero-tag">Available for Remote Work · Immediately</div>
+      <h1 class="hero-name">Gedion Kiprop<br>Chirchir</h1>
+      <p class="hero-title">AI Data Specialist &nbsp;|&nbsp; Swahili-English Annotation &amp; LLM Evaluation</p>
+      <p class="hero-summary">
+        Native Swahili speaker and C1 English professional with hands-on experience in AI data annotation,
+        pairwise comparison, LLM response evaluation, and RLHF-based quality assurance. CPA and CIA certified,
+        with a strong analytical audit background that translates directly into high-quality, consistent
+        AI training data work.
+      </p>
+      <div class="hero-btns">
+        <a href="mailto:gedionchirchir84@gmail.com" class="btn-primary">✉ Contact Me</a>
+        <a href="#experience" class="btn-secondary">View Experience</a>
+      </div>
+    </div>
+    <div class="hero-avatar">GKC</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div>
+      <div class="stat-num">2+</div>
+      <div class="stat-label">Years AI &amp; Data Work</div>
+    </div>
+    <div>
+      <div class="stat-num">50+</div>
+      <div class="stat-label">AI Tasks Annotated</div>
+    </div>
+    <div>
+      <div class="stat-num">3</div>
+      <div class="stat-label">Languages</div>
+    </div>
+    <div>
+      <div class="stat-num">2</div>
+      <div class="stat-label">Professional Certs (CPA &amp; CIA)</div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">What I Bring</div>
+    <h2 class="section-title">Core Skills</h2>
+    <p class="section-sub">Combining native Swahili fluency, advanced English, and a structured data quality mindset.</p>
+    <hr class="section-rule">
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-card-title">AI &amp; Annotation</div>
+        <span class="skill-pill">LLM Evaluation</span>
+        <span class="skill-pill">Pairwise Comparison</span>
+        <span class="skill-pill">RLHF / Human Feedback</span>
+        <span class="skill-pill">Data Annotation</span>
+        <span class="skill-pill">Response Ranking</span>
+        <span class="skill-pill">Prompt Evaluation</span>
+        <span class="skill-pill">AI Safety Evaluation</span>
+        <span class="skill-pill">Content Moderation</span>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Linguistic QA</div>
+        <span class="skill-pill">Swahili QA</span>
+        <span class="skill-pill">English QA (C1)</span>
+        <span class="skill-pill">Mistranslation Detection</span>
+        <span class="skill-pill">Dialect Consistency</span>
+        <span class="skill-pill">Cultural Accuracy Review</span>
+        <span class="skill-pill">Bilingual Labelling</span>
+        <span class="skill-pill">Technical Writing</span>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Data Operations</div>
+        <span class="skill-pill">Data Collection</span>
+        <span class="skill-pill">Preprocessing</span>
+        <span class="skill-pill">Object Tagging</span>
+        <span class="skill-pill">Dataset Categorisation</span>
+        <span class="skill-pill">Spreadsheet QA (Excel)</span>
+        <span class="skill-pill">Accuracy Verification</span>
+        <span class="skill-pill">Error Detection</span>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Tools &amp; Platforms</div>
+        <span class="skill-pill">ChatGPT</span>
+        <span class="skill-pill">Claude</span>
+        <span class="skill-pill">Gemini</span>
+        <span class="skill-pill">Microsoft Excel</span>
+        <span class="skill-pill">SAP / Oracle ERP</span>
+        <span class="skill-pill">IDEA / ACL Analytics</span>
+        <span class="skill-pill">Async Remote Tools</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES -->
+<section>
+  <div class="section-inner">
+    <div class="section-label">Communication</div>
+    <h2 class="section-title">Language Proficiency</h2>
+    <p class="section-sub">A key differentiator for AI training data roles requiring bilingual evaluation capability.</p>
+    <hr class="section-rule">
+    <div class="swahili-callout">
+      <h3>Swahili AI Evaluation Advantage</h3>
+      <p>
+        As a native Swahili speaker, I can identify unnatural phrasing, mistranslations, dialect inconsistencies,
+        and culturally inaccurate outputs in AI-generated Swahili content — a capability most applicants cannot offer.
+        This is critical for LLM evaluation and linguistic QA on Swahili AI training datasets.
+      </p>
+    </div>
+    <div class="lang-grid">
+      <div class="lang-card">
+        <div class="lang-flag">🇰🇪</div>
+        <div class="lang-name">Swahili</div>
+        <div class="lang-level native">Native</div>
+        <div class="lang-desc">First language — full spoken, written, and dialectal fluency</div>
+      </div>
+      <div class="lang-card">
+        <div class="lang-flag">🇬🇧</div>
+        <div class="lang-name">English</div>
+        <div class="lang-level">C1 Advanced</div>
+        <div class="lang-desc">Professional proficiency — reading, writing, and verbal communication</div>
+      </div>
+      <div class="lang-card">
+        <div class="lang-flag">🇰🇪</div>
+        <div class="lang-name">Kikuyu</div>
+        <div class="lang-level native">Native</div>
+        <div class="lang-desc">Mother tongue — full spoken fluency</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label">Work History</div>
+    <h2 class="section-title">Professional Experience</h2>
+    <p class="section-sub">AI annotation experience is primary. Audit background provides the data quality mindset.</p>
+    <hr class="section-rule">
+    <div class="exp-timeline">
+
+      <div class="exp-entry">
+        <div class="exp-dot ai"></div>
+        <div class="exp-header">
+          <div class="exp-title">AI Data Specialist — Swahili AI Annotation &amp; Evaluation</div>
+          <div class="exp-company">Freelance &nbsp;·&nbsp; Remote</div>
+          <div class="exp-date">September 2023 – Present</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Completed 50+ AI evaluation and annotation tasks with high consistency, applying detailed quality rubrics to assess LLM-generated responses for accuracy, clarity, and linguistic fluency.</li>
+          <li>Reviewed and ranked multiple AI-generated responses daily through pairwise comparison, providing structured human feedback that directly supports RLHF-based model improvement.</li>
+          <li>Performed linguistic QA on AI-generated Swahili and English content, identifying mistranslations, unnatural phrasing, dialect inconsistencies, and culturally inaccurate outputs.</li>
+          <li>Annotated and labelled structured datasets across text, tabular, and scenario-based content types in both English and Swahili.</li>
+          <li>Managed all work asynchronously and remotely, self-directing task scheduling without supervision.</li>
+        </ul>
+      </div>
+
+      <div class="exp-entry">
+        <div class="exp-dot"></div>
+        <div class="exp-header">
+          <div class="exp-title">Senior Audit Associate</div>
+          <div class="exp-company">Sandino Limited &nbsp;·&nbsp; Nairobi, Kenya</div>
+          <div class="exp-date">March 2024 – Present</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Lead financial statement audits applying structured quality evaluation methodologies to assess data accuracy and completeness across large datasets.</li>
+          <li>Performed structured quality evaluation and documentation reviews requiring high attention to detail — directly transferable to AI data QA workflows.</li>
+          <li>Prepare detailed working papers requiring precise data classification, cross-referencing, and error detection across complex multi-source datasets.</li>
+          <li>Identify inconsistencies and anomalies in structured data through systematic analytical procedures.</li>
+        </ul>
+      </div>
+
+      <div class="exp-entry">
+        <div class="exp-dot"></div>
+        <div class="exp-header">
+          <div class="exp-title">Audit Associate</div>
+          <div class="exp-company">Sandino Limited &nbsp;·&nbsp; Nairobi, Kenya</div>
+          <div class="exp-date">June 2023 – March 2024</div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Performed structured evaluations across 20+ client engagements, verifying data accuracy and adherence to quality standards — closely parallel to AI content QA workflows.</li>
+          <li>Conducted systematic data collection walkthroughs to document, categorise, and label business process information.</li>
+          <li>Resolved 30 data variances across high-risk datasets, demonstrating accuracy and consistency under review pressure.</li>
+          <li>Produced formal written reports and documentation in both English and Swahili contexts.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION & CERTS -->
+<section>
+  <div class="section-inner">
+    <div class="section-label">Qualifications</div>
+    <h2 class="section-title">Education &amp; Certifications</h2>
+    <p class="section-sub">Professional credentials that underpin analytical and data quality capabilities.</p>
+    <hr class="section-rule">
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-icon">CPA</div>
+        <div>
+          <div class="cert-name">Certified Public Accountant (K)</div>
+          <div class="cert-body">ICPAK &nbsp;·&nbsp; 2022</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">CIA</div>
+        <div>
+          <div class="cert-name">Certified Internal Auditor</div>
+          <div class="cert-body">IIA &nbsp;·&nbsp; 2022</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon" style="font-size: 13px;">BCom</div>
+        <div>
+          <div class="cert-name">Bachelor of Commerce — Accounting</div>
+          <div class="cert-body">Taita Taveta University &nbsp;·&nbsp; 2022</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REMOTE READY -->
+<section>
+  <div class="section-inner">
+    <div class="section-label">Work Setup</div>
+    <h2 class="section-title">Remote Work Readiness</h2>
+    <p class="section-sub">Built for flexible, asynchronous, fully remote collaboration.</p>
+    <hr class="section-rule">
+    <div class="remote-grid">
+      <div class="remote-item">
+        <div class="remote-check">✓</div>
+        <div class="remote-text">Experienced in asynchronous remote collaboration since September 2023</div>
+      </div>
+      <div class="remote-item">
+        <div class="remote-check">✓</div>
+        <div class="remote-text">Self-managed scheduling and deadline tracking without supervision</div>
+      </div>
+      <div class="remote-item">
+        <div class="remote-check">✓</div>
+        <div class="remote-text">Reliable internet and dedicated workstation in Nairobi, Kenya</div>
+      </div>
+      <div class="remote-item">
+        <div class="remote-check">✓</div>
+        <div class="remote-text">Available immediately — no notice period required</div>
+      </div>
+      <div class="remote-item">
+        <div class="remote-check">✓</div>
+        <div class="remote-text">Comfortable with flexible schedules across time zones</div>
+      </div>
+      <div class="remote-item">
+        <div class="remote-check">✓</div>
+        <div class="remote-text">Currently managing freelance AI work alongside full-time employment</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background: var(--grey-pale);">
+  <div class="section-inner">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">Contact</h2>
+    <p class="section-sub">Available for immediate onboarding. Reach out via email or phone.</p>
+    <hr class="section-rule">
+    <div class="contact-grid">
+      <a href="mailto:gedionchirchir84@gmail.com" class="contact-item">
+        <div class="contact-icon">✉</div>
+        <div class="contact-label">Email</div>
+        <div class="contact-value">gedionchirchir84@gmail.com</div>
+      </a>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div class="contact-label">Phone / WhatsApp</div>
+        <div class="contact-value">+254 707 996 842</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div class="contact-label">Location</div>
+        <div class="contact-value">Nairobi, Kenya</div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🌐</div>
+        <div class="contact-label">Work Mode</div>
+        <div class="contact-value">100% Remote · Flexible Schedule</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>Gedion Kiprop Chirchir</span> &nbsp;·&nbsp; AI Data Specialist &amp; Swahili Linguistic QA &nbsp;·&nbsp; Nairobi, Kenya
+</footer>
+
+</body>
+</html>
